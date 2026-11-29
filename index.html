@@ -298,7 +298,7 @@ table.tbl caption{caption-side:bottom;text-align:left;font-size:0.8125rem;color:
 .anchor{scroll-margin-top:calc(var(--header-h) + var(--subnav-h) + 16px)}
 
 /* ---------- 홈 히어로 (사진) ---------- */
-.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;min-height:clamp(560px,86vh,860px);display:flex;align-items:center;padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px))}
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;min-height:max(560px,100vh);min-height:max(560px,100svh);display:flex;align-items:center;padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px))}
 .hero-slides{position:absolute;inset:0;overflow:hidden}
 .hero-slides .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s var(--ease-std)}
 .hero-slides .slide.is-active{opacity:1}
@@ -340,7 +340,7 @@ body.en .hero h1{font-size:clamp(1.625rem,3.2vw,2.75rem)}
 @keyframes cue{to{top:44px}}
 @media (max-width:800px){.hero-cue{display:none}}
 @media (max-width:900px){
-  .hero{min-height:clamp(480px,72vh,680px)}
+  .hero{min-height:max(480px,100vh);min-height:max(480px,100svh)}
   .hero .wrap{grid-template-columns:1fr;gap:0}
   .hero-shade{background:linear-gradient(180deg,rgba(31,55,67,.30) 0%,rgba(31,55,67,.50) 30%,rgba(31,55,67,.52) 70%,rgba(31,55,67,.34) 100%)}
   .hero-photo{object-position:62% 50%}
@@ -909,7 +909,7 @@ body.en .ko-only{display:none!important}
     <div class="hero-slides" aria-hidden="true">
       <!-- v3.37 영상 첫 장면을 정지 이미지로 먼저 보여주고, 영상이 재생되면 그대로 이어짐(예전 사진 2장 슬라이드 삭제) -->
       <div class="slide is-active"><picture><source media="(max-width: 600px)" srcset="assets/video/hero-poster-m.jpg"><img src="assets/video/hero-poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture></div>
-      <!-- v3.31 메인 배경 영상 (2026.10 울산항 6·7·8부두 드론 촬영, 23초 반복). 동작 줄이기·데이터 절약 설정 시 재생 안 함 -->
+      <!-- v3.31 메인 배경 영상 (v3.43 교체: 2026.11 주야간 드론 촬영 편집본, 39초 반복). 동작 줄이기·데이터 절약 설정 시 재생 안 함 -->
       <video class="hero-video" muted loop playsinline preload="none" width="1920" height="1080">
         <source src="assets/video/hero-m.mp4" type="video/mp4" media="(max-width: 600px)">
         <source src="assets/video/hero-1080.mp4" type="video/mp4">
@@ -2888,7 +2888,7 @@ body.en .ko-only{display:none!important}
   var hero = document.getElementById('hero'), hv = hero && hero.querySelector('.hero-video');
   if (hv && !reduce && !save){
     hv.preload = 'auto';
-    hv.addEventListener('loadedmetadata', function once(){ hv.removeEventListener('loadedmetadata', once); try { if (hv.currentTime < 0.7) hv.currentTime = 0.7; } catch(e){} });
+    hv.addEventListener('loadedmetadata', function once(){ hv.removeEventListener('loadedmetadata', once); try { if (hv.currentTime < 1.0) hv.currentTime = 1.0; } catch(e){} });
     hv.addEventListener('playing', function(){ hero.classList.add('has-video'); var pb = hero.querySelector('.hero-pause'); if (pb){ pb.setAttribute('aria-label', document.body.classList.contains('en') ? 'Pause background video' : '배경 영상 정지'); } });
     var p = hv.play(); if (p && p.catch) p.catch(function(){});
     /* v3.42 수정: 버튼 클릭 시 아이콘이 교체되어 e.target 이 문서에서 떨어져 나가 closest() 가 실패하던 문제. 캡처 단계에서 먼저 받아 처리(이 시점에는 aria-pressed 가 아직 바뀌기 전) */
