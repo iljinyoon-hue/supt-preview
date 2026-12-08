@@ -656,6 +656,15 @@ table.tbl tr.total td{border-top:2px solid var(--ink);background:var(--bg-2)}
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form .agree{font-size:0.8438rem;color:var(--ink-3);display:flex;gap:8px;align-items:flex-start}
 .form .agree input{width:auto;margin-top:5px}
+.policy{color:var(--ink-2);font-size:.9375rem;line-height:1.75;max-width:860px;text-align:justify;text-wrap:wrap}
+.policy h3{font-size:1.0625rem;color:var(--ink);margin:30px 0 10px;text-align:left}
+/* v3.48 양쪽 정렬 + 단계별 들여쓰기: 조 제목(0) > 조 본문(1em) > (1)(2) 항(2em) > 글머리표(한 단계 더) */
+.policy p{margin:0 0 8px 1em;text-wrap:wrap}
+.policy p.lead0,p.policy{margin-left:0}
+.policy p.n{margin-left:2em;padding-left:1.7em;text-indent:-1.7em}
+.policy ul{margin:0 0 12px 2em;padding-left:1.1em;list-style:disc}
+.policy p.n + ul{margin-left:3.7em}
+.policy li{margin:2px 0;text-wrap:wrap}
 .form .acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .form .msg{font-size:0.875rem;color:var(--green-ink);font-weight:400}
 @media (max-width:640px){.form{grid-template-columns:1fr}}
@@ -1640,8 +1649,8 @@ body.en .ko-only{display:none!important}
         <p class="lead en-only">Tell us about your cargo, volume and schedule and we will reply within one business day.</p>
       </div>
       <div class="grid" style="grid-template-columns:2fr 1fr;gap:40px" id="contactGrid">
-        <form class="form" id="contactForm" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <!-- 넷리파이 폼(Netlify Forms) 연동: 배포 시 자동 인식. 스팸 방지용 숨김 필드 -->
+        <form class="form" id="contactForm" name="contact" method="POST" action="https://supt.gabia.io/contact.php" novalidate>
+          <!-- v3.45 문의 접수: 가비아 웹호스팅의 contact.php가 받아 sales@supt.co.kr로 메일 전달(서버에 저장하지 않음). 스팸 방지용 숨김 필드 -->
           <input type="hidden" name="form-name" value="contact">
           <p class="hp" aria-hidden="true"><label>이 칸은 비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div><label for="f-company"><span data-en="Company">회사명</span><i>*</i></label><input id="f-company" name="company" type="text" required autocomplete="organization"></div>
@@ -1651,7 +1660,9 @@ body.en .ko-only{display:none!important}
           <div><label for="f-type" data-en="Enquiry type">문의 유형</label><select id="f-type" name="type"><option data-en="Stevedoring quotation">하역 견적</option><option data-en="Storage / yard">보관·야적</option><option data-en="Inland transport">연계 운송</option><option data-en="Berth / schedule">선석·일정</option><option data-en="Terminal entry">부두 출입</option><option data-en="Other">기타</option></select></div>
           <div><label for="f-cargo" data-en="Cargo &amp; volume">화물 종류·물량</label><input id="f-cargo" name="cargo" type="text" placeholder="예) 톤백 5,000t, 10월 중순 선적" data-en-placeholder="e.g. jumbo bags 5,000 t, mid-October"></div>
           <div class="full"><label for="f-msg"><span data-en="Message">문의 내용</span><i>*</i></label><textarea id="f-msg" name="message" required></textarea></div>
-          <div class="full agree"><input id="f-agree" name="agree" type="checkbox" required><label for="f-agree" style="margin:0;font-weight:400" data-en="I agree to the collection and use of personal information for handling this enquiry (name, phone, email; retained for 1 year).">문의 처리를 위한 개인정보(성명·연락처·이메일) 수집·이용에 동의합니다. (보유 기간 1년)</label></div>
+          <div class="full agree"><input id="f-agree" name="agree" value="동의" type="checkbox" required><label for="f-agree" style="margin:0;font-weight:400" data-en="[Required] I agree to the collection and use of my personal information (company, name, phone, email, message) for handling this enquiry. Retained for 1 year after the enquiry is closed.">[필수] 문의 처리를 위한 개인정보(회사명, 성명, 연락처, 이메일, 문의 내용) 수집 및 이용에 동의합니다. 보유 기간은 문의 처리 완료 후 1년입니다.</label></div>
+          <div class="full agree"><input id="f-mkt" name="marketing" value="동의" type="checkbox"><label for="f-mkt" style="margin:0;font-weight:400" data-en="[Optional] I agree to receive business information such as terminal operation notices, tariff and service changes by email or phone. Retained for 2 years or until consent is withdrawn.">[선택] 부두 운영 안내, 요율 및 서비스 변경 안내 등 영업 정보를 이메일이나 전화로 받는 데 동의합니다. 보유 기간은 동의일부터 2년 또는 동의 철회 시까지입니다.</label></div>
+          <p class="full" style="margin:0;font-size:.8125rem;color:var(--ink-4)"><span data-en="See the ">자세한 내용은 </span><a href="#/legal/privacy" style="text-decoration:underline" data-en="Privacy Policy">개인정보 처리방침</a><span data-en=".">을 확인해 주세요.</span></p>
           <div class="full acts"><button class="btn" type="submit"><span data-en="Send enquiry">문의 보내기</span></button><span class="msg" id="formMsg" role="status" aria-live="polite"></span></div>
         </form>
         <div>
@@ -1663,8 +1674,8 @@ body.en .ko-only{display:none!important}
               <li><span><svg class="ico" aria-hidden="true"><use href="#ic-team"/></svg><span data-en="Departments">담당</span></span><span data-en="Sales · Operations · Safety Team - via the main line">영업팀 · 운영팀 · 안전팀 (대표전화로 연결)</span></li>
               <li><span><svg class="ico" aria-hidden="true"><use href="#ic-mail"/></svg><span data-en="Email">이메일</span></span><span class="latin"><a href="mailto:sales@supt.co.kr">sales@supt.co.kr</a></span></li>
             </ul>
-            <p class="ko-only" style="margin-top:14px;font-size:.84rem">사무실 08:00-17:00 (평일) · 부두 작업 24시간</p>
-            <p class="en-only" style="margin-top:14px;font-size:.84rem">Office <span class="nb">08:00-17:00</span> <span class="nb">(Mon-Fri)</span> · Terminal operations <span class="nb">24 h</span></p>
+            <p class="ko-only" style="margin-top:14px;font-size:.8125rem;color:var(--ink-4)">사무실 08:00-17:00 (평일) · 부두 작업 24시간</p>
+            <p class="en-only" style="margin-top:14px;font-size:.8125rem;color:var(--ink-4)">Office <span class="nb">08:00-17:00</span> <span class="nb">(Mon-Fri)</span> · Terminal operations <span class="nb">24 h</span></p>
           </div>
         </div>
       </div>
@@ -1707,12 +1718,97 @@ body.en .ko-only{display:none!important}
   </div>
   <section class="sec anchor" id="legal-privacy">
     <div class="wrap">
-      <h2 style="font-size:1.5rem;margin-bottom:14px" data-en="Privacy Policy">개인정보처리방침</h2>
-      <p class="ko-only" style="color:var(--ink-3)">세방울산부두운영(주)는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 개인정보처리방침을 수립·공개합니다. 문의하기를 통해 수집하는 개인정보(성명·연락처·이메일)는 문의 처리 목적으로만 이용하며, 보유 기간 경과 후 지체 없이 파기합니다. 개인정보 보호책임자 <span class="tbd">확인 필요</span> · 전문은 법무 검토 후 게시 <span class="tbd">확인 필요</span></p>
-      <p class="en-only" style="color:var(--ink-3)">Personal information collected through the contact form (name, phone, email) is used only to handle the enquiry and is destroyed after the retention period. The full policy will be published after legal review <span class="tbd">TBC</span>.</p>
+      <h2 style="font-size:1.5rem;margin-bottom:14px" data-en="Privacy Policy">개인정보 처리방침</h2>
+      <div class="policy ko-only">
+        <p class="lead0">세방울산부두운영(주)(이하 "회사")는 「개인정보 보호법」 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보 처리방침을 수립하여 공개합니다. 이 방침을 변경하는 경우 홈페이지 공지사항을 통하여 알려드립니다.</p>
+        <h3>제1조 개인정보의 처리 목적, 수집 항목 및 보유 기간</h3>
+        <p>회사는 홈페이지 문의하기, 전화, 이메일로 접수되는 문의에 답변하고 영업 정보를 제공하기 위하여 필요한 최소한의 개인정보를 처리합니다.</p>
+        <p class="n">(1) 문의 및 견적 상담 (필수)</p>
+        <ul><li>수집 항목: 회사명, 담당자 성명, 연락처, 이메일 주소, 문의 내용</li><li>이용 목적: 하역, 보관, 연계운송 등 문의에 대한 답변, 견적 및 상담, 처리 결과 안내</li><li>보유 기간: 문의 처리 완료 후 1년</li></ul>
+        <p class="n">(2) 영업 정보 제공 (선택)</p>
+        <ul><li>수집 항목: 회사명, 담당자 성명, 연락처, 이메일 주소</li><li>이용 목적: 부두 운영 안내, 요율 및 서비스 변경 안내, 신규 서비스 소개 등 영업 정보 제공</li><li>보유 기간: 동의일부터 2년 또는 동의 철회 시까지</li></ul>
+        <p class="n">(3) 필수 항목 수집에 동의하지 않을 권리가 있으나, 동의하지 않으면 문의 접수와 답변이 어렵습니다. 영업 정보 제공은 동의하지 않아도 문의하기를 이용할 수 있습니다.</p>
+        <p class="n">(4) 회사는 만 14세 미만 아동의 개인정보를 수집하지 않습니다.</p>
+        <h3>제2조 개인정보의 제3자 제공</h3>
+        <p>회사는 정보주체의 개인정보를 제1조의 목적 범위 안에서만 처리하며, 정보주체의 사전 동의가 있거나 법령에 특별한 규정이 있는 경우에만 제3자에게 제공합니다. 연계운송 등 문의 처리에 모회사의 협조가 필요한 경우에는 정보주체의 동의를 받아 다음과 같이 제공할 수 있습니다.</p>
+        <ul><li>제공받는 자: 세방(주)</li><li>제공 목적: 연계운송 등 문의에 대한 답변과 상담</li><li>제공 항목: 회사명, 담당자 성명, 연락처, 이메일 주소, 문의 내용</li><li>보유 및 이용 기간: 문의 처리 완료 후 1년</li></ul>
+        <h3>제3조 개인정보 처리의 위탁</h3>
+        <p>회사는 홈페이지 문의하기 양식의 접수를 위하여 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다. 개인정보를 국외로 이전하지 않습니다.</p>
+        <ul><li>위탁받는 자: ㈜가비아</li><li>위탁 업무: 문의 접수 서버(웹호스팅)의 운영, 문의 내용을 회사 메일로 전달</li><li>처리 항목: 회사명, 담당자 성명, 연락처, 이메일 주소, 문의 내용, 동의 여부</li><li>보유 기간: 문의 내용은 접수 서버에 저장하지 않고 회사 메일로 전달한 뒤 남기지 않음</li></ul>
+        <p>회사는 위탁받는 자가 개인정보를 안전하게 처리하도록 관리하고 감독합니다.</p>
+        <h3>제4조 정보주체의 권리와 행사 방법</h3>
+        <p class="n">(1) 정보주체는 회사에 대하여 언제든지 개인정보의 열람, 정정, 삭제, 처리정지와 동의 철회를 요구할 수 있습니다.</p>
+        <p class="n">(2) 권리 행사는 서면, 전화, 이메일, 팩스로 하실 수 있으며, 회사는 지체 없이 조치하겠습니다.</p>
+        <p class="n">(3) 정보주체가 개인정보의 오류에 대한 정정 또는 삭제를 요구한 경우 회사는 정정 또는 삭제를 마칠 때까지 해당 개인정보를 이용하거나 제공하지 않습니다.</p>
+        <p class="n">(4) 권리 행사는 법정대리인이나 위임을 받은 대리인을 통하여 하실 수 있습니다. 이 경우 「개인정보 처리 방법에 관한 고시」 별지 제11호 서식에 따른 위임장을 제출하셔야 합니다.</p>
+        <p class="n">(5) 영업 정보 수신은 수신한 이메일의 수신거부 안내 또는 제8조의 연락처를 통하여 언제든지 거부할 수 있습니다.</p>
+        <h3>제5조 개인정보의 파기</h3>
+        <p class="n">(1) 회사는 보유 기간이 지나거나 처리 목적을 달성한 개인정보를 개인정보 보호책임자의 책임 아래 지체 없이 파기합니다.</p>
+        <p class="n">(2) 전자적 파일은 복구할 수 없는 방법으로 영구 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</p>
+        <h3>제6조 개인정보의 안전성 확보 조치</h3>
+        <p class="n">(1) 관리적 조치: 개인정보를 처리하는 직원을 업무 담당자로 한정하고, 정기적으로 교육합니다.</p>
+        <p class="n">(2) 기술적 조치: 홈페이지는 보안 접속(HTTPS)으로 전송 구간을 암호화하며, 개인정보가 담긴 업무용 메일과 파일은 접근 권한을 제한하고 비밀번호로 보호합니다.</p>
+        <p class="n">(3) 물리적 조치: 개인정보가 담긴 문서와 저장매체는 잠금장치가 있는 장소에 보관합니다.</p>
+        <h3>제7조 자동 수집 장치의 설치, 운영 및 거부</h3>
+        <p>회사 홈페이지는 이용자를 식별하는 쿠키를 사용하지 않으며, 접속 분석 도구를 설치하지 않았습니다. 언어 선택과 안내창 다시 보지 않기 설정만 이용자의 브라우저에 저장하며, 이 정보는 회사로 전송되지 않습니다. 오시는 길의 지도는 지도 서비스 제공사(카카오, 구글)의 화면을 불러오며, 이 과정에서 해당 제공사가 접속 정보를 처리할 수 있습니다.</p>
+        <h3>제8조 개인정보 보호책임자 및 담당자</h3>
+        <p>회사는 개인정보 처리에 관한 업무를 총괄하고, 관련 불만 처리와 피해 구제를 위하여 아래와 같이 개인정보 보호책임자와 담당자를 지정하고 있습니다.</p>
+        <p class="n">(1) 개인정보 보호책임자</p>
+        <ul><li>성명: 박규보</li><li>직책: 대표이사</li><li>연락처: 052-227-6385</li><li>이메일: pkb@supt.co.kr</li></ul>
+        <p class="n">(2) 개인정보 보호담당자</p>
+        <ul><li>부서명: 관리팀</li><li>성명: 김병중</li><li>직책: 팀장</li><li>연락처: 052-227-6385</li><li>이메일: sochun2000@sebang.com</li></ul>
+        <h3>제9조 권익침해 구제방법</h3>
+        <p>개인정보 침해에 대한 신고나 상담이 필요한 경우 아래 기관에 문의하실 수 있습니다.</p>
+        <ul><li>개인정보침해신고센터: (국번 없이) 118, privacy.kisa.or.kr</li><li>개인정보분쟁조정위원회: 1833-6972, www.kopico.go.kr</li></ul>
+        <h3>제10조 개인정보 처리방침의 변경</h3>
+        <p>이 개인정보 처리방침은 2026년 12월 1일부터 적용합니다.</p>
+      </div>
+      <div class="policy en-only">
+        <p class="lead0">Sebang Ulsan Port Terminal Co., Ltd. (the "Company") publishes this Privacy Policy under Article 30 of the Personal Information Protection Act of Korea. The Korean version prevails. Changes to this policy are announced in the Notices section of this website.</p>
+        <h3>Article 1. Purposes, items collected and retention</h3>
+        <p>The Company processes the minimum personal information needed to answer enquiries received through the contact form, by phone or by email, and to provide business information.</p>
+        <p class="n">(1) Enquiries and quotations (required)</p>
+        <ul><li>Items: company name, contact person's name, phone number, email address, message</li><li>Purpose: answering enquiries on stevedoring, storage and inland transport; quotations and consultation; notifying results</li><li>Retention: 1 year after the enquiry is closed</li></ul>
+        <p class="n">(2) Business information (optional)</p>
+        <ul><li>Items: company name, contact person's name, phone number, email address</li><li>Purpose: terminal operation notices, tariff and service changes, introduction of new services</li><li>Retention: 2 years from consent, or until consent is withdrawn</li></ul>
+        <p class="n">(3) You may decline the required items, but we will then be unable to receive and answer your enquiry. You may use the contact form without agreeing to receive business information.</p>
+        <p class="n">(4) The Company does not collect personal information from children under 14.</p>
+        <h3>Article 2. Provision to third parties</h3>
+        <p>The Company uses personal information only within the purposes in Article 1 and provides it to third parties only with your prior consent or where the law requires. Where our parent company's assistance is needed to handle an enquiry, such as inland transport, we may provide the following with your consent.</p>
+        <ul><li>Recipient: Sebang Co., Ltd.</li><li>Purpose: answering and consulting on enquiries such as inland transport</li><li>Items: company name, contact person's name, phone number, email address, message</li><li>Retention: 1 year after the enquiry is closed</li></ul>
+        <h3>Article 3. Outsourcing</h3>
+        <p>The Company outsources the receipt of contact form submissions as follows. Personal information is not transferred overseas.</p>
+        <ul><li>Processor: Gabia Inc. (Korea)</li><li>Outsourced task: operating the enquiry server (web hosting) and forwarding submissions to the Company's email</li><li>Items: company name, contact person's name, phone number, email address, message, consent choices</li><li>Retention: submissions are not stored on the enquiry server; they are forwarded to the Company's email and not kept</li></ul>
+        <p>The Company supervises the processor to ensure personal information is handled safely.</p>
+        <h3>Article 4. Your rights</h3>
+        <p class="n">(1) You may at any time request access to, correction or deletion of your personal information, suspension of its processing, or withdraw your consent.</p>
+        <p class="n">(2) Requests may be made in writing, by phone, email or fax, and the Company will act without delay.</p>
+        <p class="n">(3) Where you request correction or deletion, the Company will not use or provide the information until the correction or deletion is complete.</p>
+        <p class="n">(4) Requests may be made through a legal representative or an authorised agent, who must submit a power of attorney in the form prescribed by the relevant notice.</p>
+        <p class="n">(5) You may opt out of business information at any time through the unsubscribe notice in the email or the contacts in Article 8.</p>
+        <h3>Article 5. Destruction</h3>
+        <p class="n">(1) Personal information is destroyed without delay, under the responsibility of the Chief Privacy Officer, once the retention period has passed or the purpose has been achieved.</p>
+        <p class="n">(2) Electronic files are permanently deleted so that they cannot be recovered; paper documents are shredded or incinerated.</p>
+        <h3>Article 6. Security measures</h3>
+        <p class="n">(1) Administrative: access is limited to the staff in charge, who receive regular training.</p>
+        <p class="n">(2) Technical: this website uses a secure connection (HTTPS); business email and files containing personal information are access-restricted and password-protected.</p>
+        <p class="n">(3) Physical: documents and storage media containing personal information are kept in locked storage.</p>
+        <h3>Article 7. Cookies and similar technologies</h3>
+        <p>This website does not use cookies that identify visitors and has no analytics tools installed. Only your language choice and the "don't show again" setting for notices are stored in your browser, and they are not sent to the Company. The map on the Location page is loaded from the map provider (Kakao or Google), which may process your access information.</p>
+        <h3>Article 8. Chief Privacy Officer and privacy manager</h3>
+        <p class="n">(1) Chief Privacy Officer</p>
+        <ul><li>Name: Park Gyu-bo</li><li>Title: Chief Executive Officer</li><li>Phone: +82-52-227-6385</li><li>Email: pkb@supt.co.kr</li></ul>
+        <p class="n">(2) Privacy manager</p>
+        <ul><li>Department: Administration Team</li><li>Name: Kim Byeong-jung</li><li>Title: Team Leader</li><li>Phone: +82-52-227-6385</li><li>Email: sochun2000@sebang.com</li></ul>
+        <h3>Article 9. Remedies</h3>
+        <p>For reports or consultation on privacy infringement, you may contact the following bodies.</p>
+        <ul><li>Personal Information Infringement Report Centre (KISA): 118 (in Korea), privacy.kisa.or.kr</li><li>Personal Information Dispute Mediation Committee: 1833-6972, www.kopico.go.kr</li></ul>
+        <h3>Article 10. Effective date</h3>
+        <p>This Privacy Policy takes effect on 1 December 2026.</p>
+      </div>
       <h2 style="font-size:1.5rem;margin:40px 0 14px" data-en="Rejection of unauthorised email collection">이메일무단수집거부</h2>
-      <p class="ko-only" style="color:var(--ink-3)">본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며, 이를 위반 시 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 의해 형사 처벌됨을 유념하시기 바랍니다.</p>
-      <p class="en-only" style="color:var(--ink-3)">Unauthorised collection of email addresses published on this website by automated means is prohibited and may be punished under the Act on Promotion of Information and Communications Network Utilisation and Information Protection.</p>
+      <p class="policy ko-only">본 웹사이트에 게시된 이메일 주소가 전자우편 수집 프로그램이나 그 밖의 기술적 장치를 이용하여 무단으로 수집되는 것을 거부하며, 이를 위반 시 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 의해 형사 처벌됨을 유념하시기 바랍니다.</p>
+      <p class="policy en-only">Unauthorised collection of email addresses published on this website by automated means is prohibited and may be punished under the Act on Promotion of Information and Communications Network Utilisation and Information Protection.</p>
     </div>
   </section>
 </section>
@@ -1749,7 +1845,7 @@ body.en .ko-only{display:none!important}
 <footer class="site-footer">
   <div class="wrap">
     <div class="fpol">
-      <a href="#/legal/privacy" data-en="Privacy Policy">개인정보처리방침</a>
+      <a href="#/legal/privacy" data-en="Privacy Policy">개인정보 처리방침</a>
       <a href="#/legal/email" data-en="No unauthorised email collection">이메일무단수집거부</a>
       <a href="#/about/location" data-en="Location">오시는 길</a>
       <a href="#/support/contact" data-en="Contact Us">문의하기</a>
@@ -2480,7 +2576,7 @@ body.en .ko-only{display:none!important}
   var dc = document.getElementById('draftClose');
   if (dc){ dc.addEventListener('click', function(){ document.getElementById('draftBar').hidden = true; }); }
 
-  /* ---------- 문의 폼 (Netlify Forms 연동, 미리보기에서는 안내만) ---------- */
+  /* ---------- 문의 폼 (v3.45 가비아 웹호스팅 contact.php 연동, 미리보기에서는 안내만) ---------- */
   function swapMsg(el, text, ok){
     el.classList.remove('swap'); void el.offsetWidth;
     el.textContent = text;
@@ -2512,10 +2608,10 @@ body.en .ko-only{display:none!important}
         }
       }
       msg.style.color = '';
-      /* 웹 호스팅(넷리파이 등)에서는 실제 전송: Netlify Forms가 같은 주소로 POST된 폼 데이터를 접수하고 알림 메일을 보냄.
+      /* v3.45 정식 도메인에서는 실제 전송: 가비아 웹호스팅의 contact.php(양식의 action 주소)가 접수해 영업팀 메일로 전달.
          시안 미리보기(claude.ai)·로컬 파일(file://)에서는 전송하지 않고 안내만 표시 */
-      /* 실제 전송은 넷리파이(…netlify.app) 또는 정식 도메인(supt.co.kr)에서만 - 깃허브 페이지 등 임시 미리보기 호스팅에서는 안내만 */
-      var canSend = /^https?:/.test(location.protocol) && !EMBED_BLOCKED && /(\.netlify\.app|^supt\.co\.kr|\.supt\.co\.kr)$/i.test(location.hostname);
+      /* 실제 전송은 정식 도메인(supt.co.kr, www.supt.co.kr)에서만 - 깃허브 페이지 기본 주소 등 임시 미리보기에서는 안내만 */
+      var canSend = /^https?:/.test(location.protocol) && !EMBED_BLOCKED && /(^|\.)supt\.co\.kr$/i.test(location.hostname);
       if (!canSend){
         swapMsg(msg, en
           ? 'This preview does not send enquiries. Your entries are retained. Please email sales@supt.co.kr.'
@@ -2998,4 +3094,26 @@ body.en .ko-only{display:none!important}
   if (!shown){ var home = document.getElementById('p-home'); if (home) new MutationObserver(check).observe(home, { attributes: true, attributeFilter: ['hidden'] }); }
 })();
 </script>
+
+<style>
+/* v3.49 글자 규칙 통일 (메인 영상 화면과 인사말은 제외)
+   제목  T1 섹션 제목: 기존 h2 그대로 / T2 소제목 1.5rem / T3 카드·상자 제목 1.125rem / T4 항목 제목 1.0625rem
+   본문  도입문(lead) 1rem·가늘게 / 본문 0.9375rem·보통 굵기·진한 회색 / 카드 설명 0.9062rem·회색 / 보조 설명 0.8125rem·옅은 회색
+   정렬  긴 본문(공지, 자주 묻는 질문 답변, 사업 설명, 안내 상자, 약관)은 PC에서 양쪽 정렬(폭 720px 이하는 왼쪽 정렬). 카드 안 짧은 설명과 도입문은 왼쪽 정렬
+   들여쓰기  공지 본문도 약관과 같이 소제목 > 본문(1em) > 목록(2em) */
+body .cta-band h2,body .post-title{font-size:clamp(1.25rem,2.2vw,1.5rem)}
+body .svc3 h3,body .values h3,body .list-head h3,body .rate-box h3,body .press-title{font-size:1.125rem}
+body .safety-pr h4,body .steps h4,body .bt-card h3,body .cargo-list h3,body .post-body h3,body .policy h3{font-size:1.0625rem}
+body .sec-head .lead,body .cta-band p{font-size:1rem;font-weight:300}
+body .post-body,body .svc p,body .timeline li,body .faq summary,body .faq .a{font-size:.9375rem}
+body .post-body,body .svc p,body .faq .a{color:var(--ink-2);font-weight:400}
+body .steps p,body .svc3 p,body .rate-box p,body .press-sum,body .cargo-list p,body .safety-pr p,body .values p{font-size:.9062rem;font-weight:400;color:var(--ink-3)}
+body .upa-src,body .list-head a,body .post-meta,body .stats .n{font-size:.8125rem}
+body .post-body p,body .post-body li,body .faq .a,body .svc p,body .rate-box p,body .note{text-wrap:wrap}
+@media (min-width:721px){body .post-body p,body .post-body li,body .faq .a,body .svc p,body .rate-box p,body .note{text-align:justify}}
+/* 휴대폰처럼 폭이 좁은 화면에서는 양쪽 정렬을 하면 낱말 사이가 크게 벌어지므로 왼쪽 정렬 */
+@media (max-width:720px){body .policy{text-align:left}}
+body .post-body h3 ~ p{margin-left:1em}
+body .post-body h3 ~ ul,body .post-body h3 ~ ol{margin-left:2em}
+</style>
 </body></html>
